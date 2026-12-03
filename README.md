@@ -1,2 +1,2 @@
-# Mobile-Expense-Tracker-App
-Simple expense tracker app using kotlin
+# Mobile Tenant Complaint App
+Simple tentant complaint app using kotlin
