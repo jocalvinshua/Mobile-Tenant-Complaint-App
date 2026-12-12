@@ -8,7 +8,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [Complaint::class],
-    version = 1,
+    version = 3,
     exportSchema = false
 )
 abstract class ComplaintDatabase : RoomDatabase() {
@@ -26,6 +26,7 @@ abstract class ComplaintDatabase : RoomDatabase() {
                     ComplaintDatabase::class.java,
                     "kostcare_database"
                 )
+                    .fallbackToDestructiveMigration(dropAllTables = true)
                     .build()
                     .also { Instance = it }
             }

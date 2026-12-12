@@ -1,4 +1,4 @@
-package com.kostcare.app.ui.theme
+package com.example.tenantcomplaintapp.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
