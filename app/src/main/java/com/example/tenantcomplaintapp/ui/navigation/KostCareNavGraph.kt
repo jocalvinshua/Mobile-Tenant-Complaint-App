@@ -37,8 +37,10 @@ fun KostCareNavGraph(
     onRoleChange: (UserRole) -> Unit,
     onStatusFilterChange: (String?) -> Unit,
     onFloorFilterChange: (String?) -> Unit,
+    onKostFilterChange: (String?) -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onToggleSortOrder: () -> Unit,
+    onFormKostNameChange: (String) -> Unit,
     onFormTitleChange: (String) -> Unit,
     onFormTenantNameChange: (String) -> Unit,
     onFormFloorChange: (String) -> Unit,
@@ -67,6 +69,7 @@ fun KostCareNavGraph(
                 onRoleChange = onRoleChange,
                 onStatusFilterChange = onStatusFilterChange,
                 onFloorFilterChange = onFloorFilterChange,
+                onKostFilterChange = onKostFilterChange,
                 onSearchQueryChange = onSearchQueryChange,
                 onToggleSortOrder = onToggleSortOrder,
                 onAddClick = {
@@ -139,6 +142,7 @@ fun KostCareNavGraph(
             ComplaintFormScreen(
                 uiState = formUiState,
                 activeRole = listUiState.activeRole,
+                onKostNameChange = onFormKostNameChange,
                 onTitleChange = onFormTitleChange,
                 onTenantNameChange = onFormTenantNameChange,
                 onFloorChange = onFormFloorChange,

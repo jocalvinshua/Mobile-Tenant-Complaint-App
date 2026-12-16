@@ -104,6 +104,7 @@ fun ComplaintDetailScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    DetailRow(label = "Gedung Kos", value = complaint.kostName.ifBlank { "Kost Utama" })
                     DetailRow(label = "Nama Penghuni", value = complaint.tenantName.ifBlank { "-" })
                     DetailRow(label = "Nomor Kamar", value = complaint.roomNumber.ifBlank { "-" })
                     DetailRow(label = "Lantai Kos", value = complaint.floor.ifBlank { "-" })

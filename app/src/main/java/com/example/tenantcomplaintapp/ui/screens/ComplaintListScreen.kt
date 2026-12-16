@@ -41,6 +41,7 @@ fun ComplaintListScreen(
     onRoleChange: (UserRole) -> Unit,
     onStatusFilterChange: (String?) -> Unit,
     onFloorFilterChange: (String?) -> Unit,
+    onKostFilterChange: (String?) -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onToggleSortOrder: () -> Unit,
     onAddClick: () -> Unit,
@@ -54,6 +55,7 @@ fun ComplaintListScreen(
         uiState.complaints,
         uiState.selectedStatusFilter,
         uiState.selectedFloorFilter,
+        uiState.selectedKostFilter,
         uiState.searchQuery,
         uiState.isAscendingDate
     ) {
@@ -61,8 +63,9 @@ fun ComplaintListScreen(
             .filter { complaint ->
                 val matchesStatus = uiState.selectedStatusFilter == null || complaint.status == uiState.selectedStatusFilter
                 val matchesFloor = uiState.selectedFloorFilter == null || complaint.floor == uiState.selectedFloorFilter
+                val matchesKost = uiState.selectedKostFilter == null || complaint.kostName == uiState.selectedKostFilter
                 val matchesSearch = uiState.searchQuery.isBlank() || complaint.title.contains(uiState.searchQuery, ignoreCase = true)
-                matchesStatus && matchesFloor && matchesSearch
+                matchesStatus && matchesFloor && matchesKost && matchesSearch
             }
             .let { list ->
                 if (uiState.isAscendingDate) {
@@ -176,6 +179,12 @@ fun ComplaintListScreen(
                 )
             }
 
+            // Filter berdasarkan Gedung / Nama Kos
+            KostFilterRow(
+                selectedKost = uiState.selectedKostFilter,
+                onSelectKost = onKostFilterChange
+            )
+
             // Filter berdasarkan status
             StatusFilterRow(
                 selectedStatus = uiState.selectedStatusFilter,
@@ -236,6 +245,30 @@ fun ComplaintListScreen(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun KostFilterRow(
+    selectedKost: String?,
+    onSelectKost: (String?) -> Unit
+) {
+    val options = listOf<String?>(null) + ComplaintOptions.kostList
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(options) { kost ->
+            FilterChip(
+                selected = selectedKost == kost,
+                onClick = { onSelectKost(kost) },
+                label = { Text(kost ?: "Semua Kos") },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+            )
+        }
     }
 }
 
@@ -378,6 +411,9 @@ private fun SwipeableComplaintCard(
 
                     Text(
                         text = buildString {
+                            if (complaint.kostName.isNotBlank()) {
+                                append("${complaint.kostName} • ")
+                            }
                             if (complaint.tenantName.isNotBlank()) {
                                 append("Penghuni: ${complaint.tenantName} • ")
                             }

@@ -9,6 +9,7 @@ import com.example.tenantcomplaintapp.ui.state.ComplaintStatus
 data class Complaint(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    val kostName: String = ComplaintOptions.kostList.first(),
     val title: String = "",
     val category: String = ComplaintOptions.categories.first(),
     val description: String = "",

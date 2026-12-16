@@ -21,6 +21,7 @@ import com.example.tenantcomplaintapp.ui.state.UserRole
 fun ComplaintFormScreen(
     uiState: ComplaintFormUiState,
     activeRole: UserRole,
+    onKostNameChange: (String) -> Unit,
     onTitleChange: (String) -> Unit,
     onTenantNameChange: (String) -> Unit,
     onFloorChange: (String) -> Unit,
@@ -54,6 +55,7 @@ fun ComplaintFormScreen(
         ComplaintFormContent(
             uiState = uiState,
             activeRole = activeRole,
+            onKostNameChange = onKostNameChange,
             onTitleChange = onTitleChange,
             onTenantNameChange = onTenantNameChange,
             onFloorChange = onFloorChange,
@@ -84,6 +86,7 @@ fun ComplaintFormScreen(
 private fun ComplaintFormContent(
     uiState: ComplaintFormUiState,
     activeRole: UserRole,
+    onKostNameChange: (String) -> Unit,
     onTitleChange: (String) -> Unit,
     onTenantNameChange: (String) -> Unit,
     onFloorChange: (String) -> Unit,
@@ -105,6 +108,13 @@ private fun ComplaintFormContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        DropdownField(
+            label = "Pilih Gedung Kos",
+            selectedOption = uiState.kostName,
+            options = ComplaintOptions.kostList,
+            onOptionSelected = onKostNameChange
+        )
+
         OutlinedTextField(
             value = uiState.title,
             onValueChange = onTitleChange,

@@ -19,6 +19,7 @@ object ComplaintStatus {
 }
 
 object ComplaintOptions {
+    val kostList = listOf("Kost Utama")
     val categories = listOf("Listrik", "Air & Plumbing", "Kebersihan", "Wi-Fi", "Keamanan", "Lainnya")
     val priorities = listOf("Rendah", "Sedang", "Tinggi")
     val floors = listOf("Lantai 1", "Lantai 2", "Lantai 3", "Lantai 4", "Fasilitas Umum")
@@ -45,6 +46,7 @@ data class ComplaintListUiState(
     val complaints: List<Complaint> = emptyList(),
     val selectedStatusFilter: String? = null, // null = Semua
     val selectedFloorFilter: String? = null,  // null = Semua
+    val selectedKostFilter: String? = null,   // null = Semua Kos
     val searchQuery: String = "",
     val isAscendingDate: Boolean = false,     // false = Terbaru (DESC), true = Terlama (ASC)
     val activeRole: UserRole = UserRole.TENANT
@@ -52,6 +54,7 @@ data class ComplaintListUiState(
 
 data class ComplaintFormUiState(
     val id: Int = 0,
+    val kostName: String = ComplaintOptions.kostList.first(),
     val title: String = "",
     val category: String = ComplaintOptions.categories.first(),
     val description: String = "",

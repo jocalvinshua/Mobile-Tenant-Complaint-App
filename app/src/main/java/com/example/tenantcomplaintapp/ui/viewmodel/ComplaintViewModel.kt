@@ -15,25 +15,24 @@ class ComplaintViewModel(private val complaintDao: ComplaintDao) : ViewModel() {
     private val _activeRole = MutableStateFlow(UserRole.TENANT)
     private val _selectedStatusFilter = MutableStateFlow<String?>(null)
     private val _selectedFloorFilter = MutableStateFlow<String?>(null)
+    private val _selectedKostFilter = MutableStateFlow<String?>(null)
     private val _searchQuery = MutableStateFlow("")
     private val _isAscendingDate = MutableStateFlow(false)
 
     private data class FilterState(
         val statusFilter: String?,
         val floorFilter: String?,
+        val kostFilter: String?,
         val query: String,
         val isAsc: Boolean,
         val role: UserRole
     )
 
     private val _filterState = combine(
-        _selectedStatusFilter,
-        _selectedFloorFilter,
-        _searchQuery,
-        _isAscendingDate,
-        _activeRole
-    ) { status, floor, query, isAsc, role ->
-        FilterState(status, floor, query, isAsc, role)
+        combine(_selectedStatusFilter, _selectedFloorFilter, _selectedKostFilter, ::Triple),
+        combine(_searchQuery, _isAscendingDate, _activeRole, ::Triple)
+    ) { (status, floor, kost), (query, isAsc, role) ->
+        FilterState(status, floor, kost, query, isAsc, role)
     }
 
     val listUiState: StateFlow<ComplaintListUiState> = combine(
@@ -44,6 +43,7 @@ class ComplaintViewModel(private val complaintDao: ComplaintDao) : ViewModel() {
             complaints = complaints,
             selectedStatusFilter = filters.statusFilter,
             selectedFloorFilter = filters.floorFilter,
+            selectedKostFilter = filters.kostFilter,
             searchQuery = filters.query,
             isAscendingDate = filters.isAsc,
             activeRole = filters.role
@@ -69,6 +69,10 @@ class ComplaintViewModel(private val complaintDao: ComplaintDao) : ViewModel() {
         _selectedFloorFilter.value = filter
     }
 
+    fun setKostFilter(filter: String?) {
+        _selectedKostFilter.value = filter
+    }
+
     fun setSearchQuery(query: String) {
         _searchQuery.value = query
     }
@@ -85,6 +89,7 @@ class ComplaintViewModel(private val complaintDao: ComplaintDao) : ViewModel() {
             if (existing != null) {
                 _formUiState.value = ComplaintFormUiState(
                     id = existing.id,
+                    kostName = if (existing.kostName.isNotBlank()) existing.kostName else ComplaintOptions.kostList.first(),
                     title = existing.title,
                     category = existing.category,
                     description = existing.description,
@@ -98,6 +103,10 @@ class ComplaintViewModel(private val complaintDao: ComplaintDao) : ViewModel() {
                 )
             }
         }
+    }
+
+    fun onKostNameChange(newKostName: String) {
+        _formUiState.update { it.copy(kostName = newKostName) }
     }
 
     fun onTitleChange(newTitle: String) {
@@ -197,6 +206,7 @@ class ComplaintViewModel(private val complaintDao: ComplaintDao) : ViewModel() {
 
         val complaint = Complaint(
             id = current.id,
+            kostName = current.kostName,
             title = current.title.trim(),
             category = current.category,
             description = current.description.trim(),

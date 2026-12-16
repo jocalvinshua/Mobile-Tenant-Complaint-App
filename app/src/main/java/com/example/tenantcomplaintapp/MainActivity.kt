@@ -38,8 +38,10 @@ class MainActivity : ComponentActivity() {
                     onRoleChange = { role -> viewModel.setRole(role) },
                     onStatusFilterChange = { filter -> viewModel.setStatusFilter(filter) },
                     onFloorFilterChange = { filter -> viewModel.setFloorFilter(filter) },
+                    onKostFilterChange = { filter -> viewModel.setKostFilter(filter) },
                     onSearchQueryChange = { query -> viewModel.setSearchQuery(query) },
                     onToggleSortOrder = { viewModel.toggleSortOrder() },
+                    onFormKostNameChange = { kost -> viewModel.onKostNameChange(kost) },
                     onFormTitleChange = { title -> viewModel.onTitleChange(title) },
                     onFormTenantNameChange = { name -> viewModel.onTenantNameChange(name) },
                     onFormFloorChange = { floor -> viewModel.onFloorChange(floor) },
@@ -60,3 +62,4 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
